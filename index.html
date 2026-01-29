@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的观演宇宙</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #9FB4C7;
+            --secondary-color: #C8A2C8;
+            --dark-color: #2C2C2C;
+            --light-color: #F8F8F8;
+            --accent-color: #D4AF37;
+            --soft-pink: #F4C2C2;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-radius: 10px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        /* 顶部导航栏 */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .navbar-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #8a9fb0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* 搜索框 */
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(159, 180, 199, 0.2);
+        }
+        
+        /* 主要内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* 页面标题 */
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-title p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+        
+        /* 统计卡片 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* 标签云 */
+        .tags-cloud {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .tags-cloud h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .cloud-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .cloud-tag {
+            background-color: #f0f0f0;
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .cloud-tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* 标签页 */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tab:hover {
+            color: var(--primary-color);
+        }
+        
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        /* 演出卡片网格 */
+        .performances-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .performance-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .performance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .card-header h3 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .card-header p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .rating {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .card-meta span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background-color: #f9f9f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+        }
+        
+        .card-description {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background-color: #f0f0f0;
+            color: var(--text-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .timeline-month {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1rem;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background-color: #ddd;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .footer-section ul li a:hover {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+        
+        /* 演出详情页 */
+        #performance-detail {
+            display: none;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-image {
+            font-size: 4rem;
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .detail-info h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-info p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .detail-meta span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            background-color: #f9f9f9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .detail-rating {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+        
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        /* 弹窗样式 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .close-btn:hover {
+            color: var(--dark-color);
+            transform: rotate(90deg);
+        }
+        
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(159, 180, 199, 0.2);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 0 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .navbar-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .performances-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-meta {
+                justify-content: center;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">
+                🎭 我的观演宇宙
+            </a>
+            <div class="navbar-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索演出...">
+                </div>
+                <button class="btn btn-secondary">添加记录</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主要内容区 -->
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-title">
+            <h1>我的观演记录</h1>
+            <p>记录每一次精彩的观演体验</p>
+        </div>
+        
+        <!-- 统计卡片 -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">总观演数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">话剧</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">音乐剧</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">歌剧</div>
+            </div>
+        </div>
+        
+        <!-- 热门标签 -->
+        <div class="tags-cloud">
+            <h2>热门标签</h2>
+            <div class="cloud-tags">
+                <span class="cloud-tag">开心麻花</span>
+                <span class="cloud-tag">百老汇</span>
+                <span class="cloud-tag">经典</span>
+                <span class="cloud-tag">新剧</span>
+                <span class="cloud-tag">明星版</span>
+                <span class="cloud-tag">小剧场</span>
+                <span class="cloud-tag">沉浸式</span>
+                <span class="cloud-tag">喜剧</span>
+                <span class="cloud-tag">悲剧</span>
+                <span class="cloud-tag">音乐剧</span>
+                <span class="cloud-tag">话剧</span>
+                <span class="cloud-tag">歌剧</span>
+            </div>
+        </div>
+        
+        <!-- 标签页 -->
+        <div class="tabs">
+            <button class="tab active">卡片流</button>
+            <button class="tab">时间线</button>
+        </div>
+        
+        <!-- 演出卡片网格 -->
+        <div class="performances-grid" id="grid-layout">
+            <!-- 演出卡片将通过JavaScript动态生成 -->
+        </div>
+        
+        <!-- 时间线 -->
+        <div class="timeline" id="timeline-layout">
+            <!-- 时间线项目将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>关于我</h3>
+                <p>热爱戏剧、音乐和艺术的普通观众，记录每一次观演的感动与思考。</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系方式</h3>
+                <ul>
+                    <li><a href="#">邮箱：example@email.com</a></li>
+                    <li><a href="#">微博：@观演爱好者</a></li>
+                    <li><a href="#">微信：TheaterLover</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>友情链接</h3>
+                <ul>
+                    <li><a href="#">国家大剧院</a></li>
+                    <li><a href="#">上海大剧院</a></li>
+                    <li><a href="#">大麦网</a></li>
+                    <li><a href="#">猫眼演出</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 我的观演宇宙. 保留所有权利.</p>
+        </div>
+    </footer>
+    
+    <!-- 演出详情页 -->
+    <div id="performance-detail">
+        <button class="btn btn-secondary" onclick="window.location.href='index.html'">返回主页</button>
+        <div class="detail-header">
+            <div class="detail-image">🎭</div>
+            <div class="detail-info">
+                <h1 id="detail-name">演出名称</h1>
+                <p id="detail-venue">演出场馆</p>
+            </div>
+        </div>
+        <div class="detail-meta">
+            <span>🎭 <span id="detail-category">类别</span></span>
+            <span>📅 <span id="detail-date">日期</span></span>
+            <span>📍 <span id="detail-city">城市</span></span>
+        </div>
+        <div class="detail-rating" id="detail-rating">★★★★★</div>
+        <div class="detail-description" id="detail-description">演出描述</div>
+        <div class="detail-tags" id="detail-tags">
+            <!-- 标签将通过JavaScript动态生成 -->
+        </div>
+        <div class="detail-actions">
+            <button class="btn btn-secondary" id="edit-performance">编辑</button>
+            <button class="btn btn-primary" id="delete-performance">删除</button>
+        </div>
+    </div>
+    
+    <!-- 添加记录弹窗 -->
+    <div class="modal" id="add-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>添加演出记录</h2>
+                <button class="close-btn" id="close-add-modal">&times;</button>
+            </div>
+            <form id="add-record-form">
+                <div class="form-group">
+                    <label for="title">演出名称</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">演出类型</label>
+                    <select id="type" name="type" required>
+                        <option value="话剧">话剧</option>
+                        <option value="音乐剧">音乐剧</option>
+                        <option value="歌剧">歌剧</option>
+                        <option value="舞剧">舞剧</option>
+                        <option value="音乐会">音乐会</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">观演日期</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="venue">演出场馆</label>
+                    <input type="text" id="venue" name="venue" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">城市</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="rating">评分</label>
+                    <select id="rating" name="rating" required>
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">观演感受</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="tags">标签（用逗号分隔）</label>
+                    <input type="text" id="tags" name="tags" placeholder="例如：开心麻花, 喜剧, 北京">
+                </div>
+                <div class="form-group">
+                    <label for="image">图片</label>
+                    <select id="image" name="image" required>
+                        <option value="🎭">🎭 话剧</option>
+                        <option value="🎵">🎵 音乐剧</option>
+                        <option value="🎤">🎤 歌剧</option>
+                        <option value="💃">💃 舞剧</option>
+                        <option value="🎼">🎼 音乐会</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="close-add-modal-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 编辑记录弹窗 -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑演出记录</h2>
+                <button class="close-btn" id="close-edit-modal">&times;</button>
+            </div>
+            <form id="edit-record-form">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label for="edit-title">演出名称</label>
+                    <input type="text" id="edit-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-type">演出类型</label>
+                    <select id="edit-type" name="type" required>
+                        <option value="话剧">话剧</option>
+                        <option value="音乐剧">音乐剧</option>
+                        <option value="歌剧">歌剧</option>
+                        <option value="舞剧">舞剧</option>
+                        <option value="音乐会">音乐会</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-date">观演日期</label>
+                    <input type="date" id="edit-date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-venue">演出场馆</label>
+                    <input type="text" id="edit-venue" name="venue" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-city">城市</label>
+                    <input type="text" id="edit-city" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-rating">评分</label>
+                    <select id="edit-rating" name="rating" required>
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">观演感受</label>
+                    <textarea id="edit-description" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-tags">标签（用逗号分隔）</label>
+                    <input type="text" id="edit-tags" name="tags" placeholder="例如：开心麻花, 喜剧, 北京">
+                </div>
+                <div class="form-group">
+                    <label for="edit-image">图片</label>
+                    <select id="edit-image" name="image" required>
+                        <option value="🎭">🎭 话剧</option>
+                        <option value="🎵">🎵 音乐剧</option>
+                        <option value="🎤">🎤 歌剧</option>
+                        <option value="💃">💃 舞剧</option>
+                        <option value="🎼">🎼 音乐会</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="close-edit-modal-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // 本地存储工具类
+        const Storage = {
+            KEY: 'performance_records',
+            
+            // 获取所有记录
+            getRecords() {
+                try {
+                    const records = localStorage.getItem(this.KEY);
+                    return records ? JSON.parse(records) : this.getDefaultRecords();
+                } catch (error) {
+                    console.error('Error getting records:', error);
+                    return this.getDefaultRecords();
+                }
+            },
+            
+            // 保存所有记录
+            saveRecords(records) {
+                try {
+                    localStorage.setItem(this.KEY, JSON.stringify(records));
+                    return true;
+                } catch (error) {
+                    console.error('Error saving records:', error);
+                    return false;
+                }
+            },
+            
+            // 添加记录
+            addRecord(record) {
+                const records = this.getRecords();
+                const newRecord = {
+                    id: Date.now().toString(),
+                    ...record
+                };
+                records.push(newRecord);
+                return this.saveRecords(records);
+            },
+            
+            // 更新记录
+            updateRecord(id, updates) {
+                const records = this.getRecords();
+                const index = records.findIndex(record => record.id === id);
+                if (index === -1) return false;
+                
+                records[index] = {
+                    ...records[index],
+                    ...updates
+                };
+                
+                return this.saveRecords(records);
+            },
+            
+            // 删除记录
+            deleteRecord(id) {
+                const records = this.getRecords();
+                const filteredRecords = records.filter(record => record.id !== id);
+                if (filteredRecords.length === records.length) return false;
+                
+                return this.saveRecords(filteredRecords);
+            },
+            
+            // 获取默认记录
+            getDefaultRecords() {
+                return [
+                    {
+                        id: '1',
+                        title: '《雷雨》',
+                        type: '话剧',
+                        date: '2024-01-15',
+                        venue: '国家大剧院',
+                        city: '北京',
+                        rating: 5,
+                        description: '经典剧目，演员表演非常出色，舞台设计精美，音乐配合恰到好处。',
+                        tags: ['经典', '话剧', '国家大剧院'],
+                        image: '🎭'
+                    },
+                    {
+                        id: '2',
+                        title: '《猫》',
+                        type: '音乐剧',
+                        date: '2024-01-10',
+                        venue: '上海大剧院',
+                        city: '上海',
+                        rating: 5,
+                        description: '百老汇经典音乐剧，音乐和舞蹈都非常精彩，舞台效果震撼。',
+                        tags: ['百老汇', '音乐剧', '经典'],
+                        image: '🎵'
+                    },
+                    {
+                        id: '3',
+                        title: '《图兰朵》',
+                        type: '歌剧',
+                        date: '2024-01-05',
+                        venue: '广州大剧院',
+                        city: '广州',
+                        rating: 4,
+                        description: '普契尼的经典歌剧，演唱水平很高，舞台设计华丽。',
+                        tags: ['歌剧', '经典', '普契尼'],
+                        image: '🎤'
+                    }
+                ];
+            }
+        };
+        
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签页切换功能
+            const tabs = document.querySelectorAll('.tab');
+            const gridLayout = document.getElementById('grid-layout');
+            const timelineLayout = document.getElementById('timeline-layout');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有标签的active类
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // 添加当前标签的active类
+                    this.classList.add('active');
+                    
+                    // 显示对应的内容
+                    if (this.textContent === '卡片流') {
+                        gridLayout.style.display = 'grid';
+                        timelineLayout.style.display = 'none';
+                    } else if (this.textContent === '时间线') {
+                        gridLayout.style.display = 'none';
+                        timelineLayout.style.display = 'block';
+                    }
+                });
+            });
+            
+            // 初始化时显示卡片流，隐藏时间线
+            gridLayout.style.display = 'grid';
+            timelineLayout.style.display = 'none';
+            
+            // 当前选中的演出记录ID
+            let currentRecordId = null;
+            
+            // 初始化页面 - 从本地存储加载数据
+            function initPage() {
+                renderRecords();
+                updateStats();
+            }
+            
+            // 渲染演出记录
+            function renderRecords() {
+                const records = Storage.getRecords();
+                const gridLayout = document.getElementById('grid-layout');
+                const timelineLayout = document.getElementById('timeline-layout');
+                
+                // 清空现有内容
+                gridLayout.innerHTML = '';
+                timelineLayout.innerHTML = '';
+                
+                // 按日期排序（最新的在前）
+                const sortedRecords = [...records].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                // 按年份分组用于时间线
+                const recordsByYear = {};
+                sortedRecords.forEach(record => {
+                    const year = record.date.split('-')[0];
+                    if (!recordsByYear[year]) {
+                        recordsByYear[year] = [];
+                    }
+                    recordsByYear[year].push(record);
+                });
+                
+                // 渲染卡片流
+                sortedRecords.forEach(record => {
+                    const card = createPerformanceCard(record);
+                    gridLayout.appendChild(card);
+                });
+                
+                // 渲染时间线
+                Object.keys(recordsByYear).sort((a, b) => parseInt(b) - parseInt(a)).forEach(year => {
+                    const yearElement = document.createElement('div');
+                    yearElement.className = 'timeline-year';
+                    yearElement.textContent = year;
+                    timelineLayout.appendChild(yearElement);
+                    
+                    // 按月份分组
+                    const recordsByMonth = {};
+                    recordsByYear[year].forEach(record => {
+                        const month = record.date.split('-')[1];
+                        if (!recordsByMonth[month]) {
+                            recordsByMonth[month] = [];
+                        }
+                        recordsByMonth[month].push(record);
+                    });
+                    
+                    Object.keys(recordsByMonth).sort((a, b) => parseInt(b) - parseInt(a)).forEach(month => {
+                        const monthElement = document.createElement('div');
+                        monthElement.className = 'timeline-month';
+                        monthElement.textContent = getMonthName(parseInt(month));
+                        timelineLayout.appendChild(monthElement);
+                        
+                        recordsByMonth[month].forEach(record => {
+                            const item = createTimelineItem(record);
+                            timelineLayout.appendChild(item);
+                        });
+                    });
+                });
+                
+                // 重新绑定事件
+                bindCardEvents();
+            }
+            
+            // 获取月份名称
+            function getMonthName(month) {
+                const months = ['', '一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+                return months[month];
+            }
+            
+            // 创建演出卡片
+            function createPerformanceCard(record) {
+                const card = document.createElement('div');
+                card.className = 'performance-card';
+                card.dataset.id = record.id;
+                
+                const stars = '★'.repeat(record.rating) + '☆'.repeat(5 - record.rating);
+                
+                card.innerHTML = `
+                    <div class="card-image">${record.image}</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div>
+                                <h3>${record.title}</h3>
+                                <p>${record.venue}</p>
+                            </div>
+                            <div class="rating">${stars}</div>
+                        </div>
+                        <div class="card-meta">
+                            <span>🎭 ${record.type}</span>
+                            <span>📅 ${record.date}</span>
+                            <span>📍 ${record.city}</span>
+                        </div>
+                        <div class="card-description">${record.description}</div>
+                        <div class="card-tags">
+                            ${record.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                return card;
+            }
+            
+            // 创建时间线项目
+            function createTimelineItem(record) {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                item.dataset.id = record.id;
+                
+                const stars = '★'.repeat(record.rating) + '☆'.repeat(5 - record.rating);
+                
+                item.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <h3>${record.title}</h3>
+                            <p>${record.venue}</p>
+                        </div>
+                        <div class="rating">${stars}</div>
+                    </div>
+                    <div class="card-meta">
+                        <span>🎭 ${record.type}</span>
+                        <span>📅 ${record.date}</span>
+                        <span>📍 ${record.city}</span>
+                    </div>
+                    <div class="card-description">${record.description}</div>
+                    <div class="card-tags">
+                        ${record.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                `;
+                
+                return item;
+            }
+            
+            // 绑定卡片点击事件
+            function bindCardEvents() {
+                const performanceCardsDetail = document.querySelectorAll('.performance-card, .timeline-item');
+                performanceCardsDetail.forEach(card => {
+                    card.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        openPerformanceDetail(id);
+                    });
+                });
+            }
+            
+            // 打开演出详情
+            function openPerformanceDetail(id) {
+                const records = Storage.getRecords();
+                const record = records.find(r => r.id === id);
+                
+                if (!record) return;
+                
+                currentRecordId = id;
+                
+                // 填充详情页面
+                document.getElementById('detail-name').textContent = record.title;
+                document.getElementById('detail-venue').textContent = record.venue;
+                document.getElementById('detail-category').textContent = record.type;
+                document.getElementById('detail-date').textContent = record.date;
+                document.getElementById('detail-city').textContent = record.city;
+                
+                const stars = '★'.repeat(record.rating) + '☆'.repeat(5 - record.rating);
+                document.getElementById('detail-rating').textContent = stars;
+                
+                document.getElementById('detail-description').textContent = record.description;
+                document.getElementById('detail-image').textContent = record.image;
+                
+                // 填充标签
+                const detailTags = document.getElementById('detail-tags');
+                detailTags.innerHTML = '';
+                record.tags.forEach(tag => {
+                    const tagElement = document.createElement('span');
+                    tagElement.className = 'tag';
+                    tagElement.textContent = tag;
+                    detailTags.appendChild(tagElement);
+                });
+                
+                // 显示详情页面，隐藏其他内容
+                const mainContainer = document.querySelector('.container');
+                const footer = document.querySelector('footer');
+                const performanceDetail = document.getElementById('performance-detail');
+                
+                mainContainer.style.display = 'none';
+                footer.style.display = 'none';
+                performanceDetail.style.display = 'block';
+            }
+            
+            // 更新统计数据
+            function updateStats() {
+                const records = Storage.getRecords();
+                const statNumber = document.querySelector('.stat-number');
+                if (statNumber) {
+                    statNumber.textContent = records.length;
+                }
+            }
+            
+            // 编辑和删除功能
+            const editPerformanceBtn = document.getElementById('edit-performance');
+            const deletePerformanceBtn = document.getElementById('delete-performance');
+            
+            editPerformanceBtn.addEventListener('click', function() {
+                if (!currentRecordId) return;
+                
+                const records = Storage.getRecords();
+                const record = records.find(r => r.id === currentRecordId);
+                if (!record) return;
+                
+                // 填充编辑表单
+                document.querySelector('input[name="id"]').value = record.id;
+                document.querySelector('input[name="title"]').value = record.title;
+                document.querySelector('select[name="type"]').value = record.type;
+                document.querySelector('input[name="date"]').value = record.date;
+                document.querySelector('input[name="venue"]').value = record.venue;
+                document.querySelector('input[name="city"]').value = record.city;
+                document.querySelector('select[name="rating"]').value = record.rating;
+                document.querySelector('textarea[name="description"]').value = record.description;
+                document.querySelector('input[name="tags"]').value = record.tags.join(', ');
+                document.querySelector('select[name="image"]').value = record.image;
+                
+                // 打开编辑弹窗
+                const editModal = document.getElementById('edit-modal');
+                editModal.classList.add('active');
+            });
+            
+            deletePerformanceBtn.addEventListener('click', function() {
+                if (!currentRecordId) return;
+                
+                if (confirm('确定要删除这条演出记录吗？')) {
+                    const success = Storage.deleteRecord(currentRecordId);
+                    if (success) {
+                        alert('删除成功！');
+                        renderRecords();
+                        updateStats();
+                        
+                        // 返回主页
+                        const performanceDetail = document.getElementById('performance-detail');
+                        const mainContainer = document.querySelector('.container');
+                        const footer = document.querySelector('footer');
+                        
+                        performanceDetail.style.display = 'none';
+                        mainContainer.style.display = 'block';
+                        footer.style.display = 'block';
+                    } else {
+                        alert('删除失败，请重试！');
+                    }
+                }
+            });
+            
+            // 热门标签点击功能
+            const cloudTags = document.querySelectorAll('.cloud-tag');
+            cloudTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    const tagText = this.textContent;
+                    alert(`查看所有包含「${tagText}」标签的演出记录`);
+                    // 这里可以添加标签筛选逻辑
+                });
+            });
+            
+            // 搜索功能
+            const searchInput = document.querySelector('.search-box input');
+            if (searchInput) {
+                searchInput.addEventListener('keyup', function(e) {
+                    if (e.key === 'Enter') {
+                        const searchTerm = this.value.toLowerCase();
+                        const performanceCards = document.querySelectorAll('.performance-card');
+                        performanceCards.forEach(card => {
+                            const cardTitle = card.querySelector('.card-header h3').textContent.toLowerCase();
+                            if (cardTitle.includes(searchTerm)) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // 添加记录功能
+            const addRecordBtn = document.querySelector('.navbar-actions .btn-secondary');
+            if (addRecordBtn) {
+                addRecordBtn.addEventListener('click', function() {
+                    const addModal = document.getElementById('add-modal');
+                    addModal.classList.add('active');
+                });
+            }
+            
+            // 关闭添加弹窗
+            const closeAddModalBtn = document.getElementById('close-add-modal');
+            if (closeAddModalBtn) {
+                closeAddModalBtn.addEventListener('click', function() {
+                    const addModal = document.getElementById('add-modal');
+                    addModal.classList.remove('active');
+                });
+            }
+            
+            // 关闭编辑弹窗
+            const closeEditModalBtn = document.getElementById('close-edit-modal');
+            if (closeEditModalBtn) {
+                closeEditModalBtn.addEventListener('click', function() {
+                    const editModal = document.getElementById('edit-modal');
+                    editModal.classList.remove('active');
+                });
+            }
+            
+            // 添加记录表单提交
+            const addRecordForm = document.getElementById('add-record-form');
+            if (addRecordForm) {
+                addRecordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const record = {
+                        title: formData.get('title'),
+                        type: formData.get('type'),
+                        date: formData.get('date'),
+                        venue: formData.get('venue'),
+                        city: formData.get('city'),
+                        rating: parseInt(formData.get('rating')),
+                        description: formData.get('description'),
+                        tags: formData.get('tags').split(',').map(tag => tag.trim()).filter(Boolean),
+                        image: formData.get('image')
+                    };
+                    
+                    Storage.addRecord(record);
+                    renderRecords();
+                    updateStats();
+                    
+                    // 关闭弹窗
+                    const addModal = document.getElementById('add-modal');
+                    addModal.classList.remove('active');
+                    
+                    // 重置表单
+                    this.reset();
+                });
+            }
+            
+            // 编辑记录表单提交
+            const editRecordForm = document.getElementById('edit-record-form');
+            if (editRecordForm) {
+                editRecordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const id = formData.get('id');
+                    const updates = {
+                        title: formData.get('title'),
+                        type: formData.get('type'),
+                        date: formData.get('date'),
+                        venue: formData.get('venue'),
+                        city: formData.get('city'),
+                        rating: parseInt(formData.get('rating')),
+                        description: formData.get('description'),
+                        tags: formData.get('tags').split(',').map(tag => tag.trim()).filter(Boolean),
+                        image: formData.get('image')
+                    };
+                    
+                    Storage.updateRecord(id, updates);
+                    renderRecords();
+                    updateStats();
+                    
+                    // 关闭弹窗
+                    const editModal = document.getElementById('edit-modal');
+                    editModal.classList.remove('active');
+                    
+                    // 更新详情页面
+                    openPerformanceDetail(id);
+                });
+            }
+            
+            // 初始化页面
+            initPage();
+        });
+    </script>
+</body>
+</html>
